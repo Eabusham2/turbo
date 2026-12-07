@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1B2433"/>
+      <stop offset="1" stop-color="#0E131C"/>
+    </linearGradient>
+    <linearGradient id="arc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3DDC84"/>
+      <stop offset="0.55" stop-color="#FFD43B"/>
+      <stop offset="1" stop-color="#FF5A36"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- gauge track -->
+  <path d="M106 340 A156 156 0 1 1 406 340" fill="none" stroke="#2C3850" stroke-width="44" stroke-linecap="round"/>
+  <!-- gauge fill -->
+  <path d="M106 340 A156 156 0 1 1 406 340" fill="none" stroke="url(#arc)" stroke-width="44" stroke-linecap="round"/>
+  <!-- ticks -->
+  <g stroke="#0E131C" stroke-width="8" stroke-linecap="round">
+    <line x1="256" y1="98" x2="256" y2="128"/>
+    <line x1="146" y1="143" x2="167" y2="164"/>
+    <line x1="366" y1="143" x2="345" y2="164"/>
+  </g>
+  <!-- needle pointing high -->
+  <g transform="rotate(52 256 290)">
+    <path d="M248 290 L256 120 L264 290 Z" fill="#FFFFFF"/>
+  </g>
+  <circle cx="256" cy="290" r="30" fill="#FFFFFF"/>
+  <circle cx="256" cy="290" r="13" fill="#1B2433"/>
+  <!-- speed chevrons -->
+  <g fill="none" stroke="#FFD43B" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="196,384 226,414 196,444"/>
+    <polyline points="246,384 276,414 246,444"/>
+    <polyline points="296,384 326,414 296,444"/>
+  </g>
+</svg>

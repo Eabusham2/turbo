@@ -6,6 +6,7 @@
   "description": "Client-side FPS tweaks for 1.21.11 on top of Sodium: hides entities behind walls, entity and block entity culling by type and distance, particle cap and filters, overlay/sky/weather switches, frozen textures, smart leaves, frame caps. Visual changes are opt-in.",
   "authors": ["Eyad"],
   "license": "MIT",
+  "icon": "assets/turbo/icon.png",
   "environment": "client",
   "entrypoints": {
     "client": ["com.eyad.turbo.TurboMod"],
