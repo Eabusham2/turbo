@@ -32,6 +32,15 @@ dependencies {
     }
 }
 
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'turbo-screenshots'
+        enableGameTests = false
+        enableClientGameTests = true
+    }
+}
+
 loom {
     runs {
         // Separate folder so a local test server and the client don't share logs/config.

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "turbo-screenshots",
+  "version": "1.0.0",
+  "name": "Turbo screenshots",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "com.eyad.turbo.test.TurboScreenshots"
+    ]
+  },
+  "depends": {
+    "turbo": "*",
+    "fabric-client-gametest-api-v1": "*"
+  }
+}
