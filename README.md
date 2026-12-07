@@ -1,3 +1,5 @@
+<img src="src/main/resources/assets/turbo/icon.png" alt="Turbo icon" width="128" align="right">
+
 # Turbo
 
 Client-side FPS mod for **Minecraft 1.21.11 (Fabric)**. It sits on top of Sodium and skips
@@ -7,6 +9,23 @@ objects, particle floods, inaudible sounds, overlays.
 **Rule for every setting: it may change what is drawn or heard, never how the game plays.**
 No setting touches ticks, physics, mob AI, input, crosshair targeting or network packets.
 See [VERIFICATION.md](VERIFICATION.md) for the hook-by-hook audit.
+
+![Turbo off at 200 FPS vs. the Potato preset at 296 FPS in the same scene](docs/images/off-vs-potato.png)
+
+| Preset | FPS, clear | FPS, rain |
+|---|---:|---:|
+| Turbo off | 200 | 216 |
+| Minimal | 211 | 217 |
+| Optimized | 219 | 217 |
+| Potato | 296 | 315 |
+
+<sub>One test scene (trees, 28 animals, armored mobs, dropped items, a campfire and constant particles), same camera, measured with Minecraft's own FPS counter averaged over 6 seconds on a MacBook Pro (M1) with VSync off and no Sodium. Your numbers will differ; the [Screenshots workflow](.github/workflows/screenshots.yml) runs the same test.</sub>
+
+| Minimal looks the same as vanilla | Potato in rain |
+|---|---|
+| ![](docs/images/off-vs-minimal-looks-the-same.png) | ![](docs/images/off-vs-potato-in-rain.png) |
+| **Settings screen** | **FPS by preset** |
+| ![](docs/images/settings-screen.png) | ![](docs/images/fps-by-preset.png) |
 
 ## Presets
 
