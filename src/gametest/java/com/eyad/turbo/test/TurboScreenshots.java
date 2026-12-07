@@ -18,6 +18,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
 import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.InactivityFpsLimit;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ChunkResult;
@@ -63,6 +64,8 @@ public final class TurboScreenshots implements FabricClientGameTest {
                 // Measure what the machine can draw, not the monitor's refresh rate.
                 client.options.enableVsync().set(false);
                 client.options.framerateLimit().set(260); // 260 = Unlimited
+                // Nobody touches the keyboard during the run, so vanilla's AFK cap would drop to 30 FPS.
+                client.options.inactivityFpsLimit().set(InactivityFpsLimit.MINIMIZED);
             });
             context.waitTicks(40);
 
