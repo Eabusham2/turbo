@@ -60,6 +60,9 @@ public final class TurboScreenshots implements FabricClientGameTest {
                 client.options.hideGui = true;
                 client.options.fov().set(70);
                 client.options.bobView().set(false);
+                // Measure what the machine can draw, not the monitor's refresh rate.
+                client.options.enableVsync().set(false);
+                client.options.framerateLimit().set(260); // 260 = Unlimited
             });
             context.waitTicks(40);
 
