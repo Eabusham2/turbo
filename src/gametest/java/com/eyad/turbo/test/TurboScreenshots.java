@@ -42,6 +42,7 @@ public final class TurboScreenshots implements FabricClientGameTest {
             int y = spawn.getY();
             int z = spawn.getZ();
             buildScene(server, x, y, z);
+            context.getInput().resizeWindow(1280, 720);
             world.getClientWorld().waitForChunksRender();
             context.runOnClient(client -> {
                 client.options.hideGui = true;
@@ -58,10 +59,10 @@ public final class TurboScreenshots implements FabricClientGameTest {
             server.runCommand("weather clear");
 
             setMode(context, Preset.POTATO);
-            context.runOnClient(client -> client.options.hideGui = false);
             context.setScreen(() -> TurboConfigScreen.create(null));
+            context.getInput().setCursorPos(1270, 710); // keep tooltips out of the shot
             context.waitTicks(10);
-            context.takeScreenshot(TestScreenshotOptions.of("turbo-settings-screen").withSize(1280, 720).disableCounterPrefix());
+            context.takeScreenshot(TestScreenshotOptions.of("turbo-settings-screen").disableCounterPrefix());
             context.setScreen(() -> null);
         }
     }
@@ -71,14 +72,16 @@ public final class TurboScreenshots implements FabricClientGameTest {
         String[] names = {"1-off", "2-minimal", "3-optimized", "4-potato"};
         Preset[] presets = {null, Preset.MINIMAL, Preset.OPTIMIZED, Preset.POTATO};
         for (int i = 0; i < names.length; i++) {
+            // Start every mode from an empty particle list, so nothing spawned under the
+            // previous mode shows up in this one, and give the campfire the same time to smoke.
             setMode(context, presets[i]);
-            context.waitTicks(4);
-            server.runCommand(particles("flame", x - 2.5, y + 1.2, z + 3.5, 60));
-            server.runCommand(particles("crit", x + 2.5, y + 1.0, z + 4.5, 60));
-            server.runCommand(particles("happy_villager", x, y + 0.5, z + 6.0, 30));
+            context.runOnClient(client -> client.particleEngine.clearParticles());
+            context.waitTicks(40);
+            server.runCommand(particles("flame", x - 1.5, y + 1.2, z + 2.5, 60));
+            server.runCommand(particles("crit", x + 2.5, y + 1.0, z + 3.5, 60));
+            server.runCommand(particles("happy_villager", x + 0.5, y + 0.5, z + 5.5, 30));
             context.waitTicks(2);
-            context.takeScreenshot(TestScreenshotOptions.of("turbo-" + weather + "-" + names[i])
-                    .withSize(1280, 720).disableCounterPrefix());
+            context.takeScreenshot(TestScreenshotOptions.of("turbo-" + weather + "-" + names[i]).disableCounterPrefix());
         }
         setMode(context, null);
     }
@@ -100,10 +103,10 @@ public final class TurboScreenshots implements FabricClientGameTest {
         server.runCommand("gamemode creative @a");
         server.runCommand("time set 6000");
         server.runCommand("weather clear");
-        server.runCommand(String.format(Locale.ROOT, "tp @p %d.5 %d %d.5 0 8", x, y, z - 5));
+        server.runCommand(String.format(Locale.ROOT, "tp @p %d.5 %d %d.5 0 14", x, y, z - 2));
 
         server.runCommand(String.format(Locale.ROOT,
-                "summon armor_stand %d.5 %d %d.5 {Rotation:[180f,0f],ShowArms:1b,Tags:[\"turbo_stand\"]}", x - 3, y, z + 3));
+                "summon armor_stand %d.5 %d %d.5 {Rotation:[180f,0f],ShowArms:1b,Tags:[\"turbo_stand\"]}", x - 2, y, z + 2));
         armor(server, "@e[tag=turbo_stand]", "diamond", "gold", "sentry");
         server.runCommand("item replace entity @e[tag=turbo_stand] weapon.mainhand with minecraft:diamond_sword[enchantments={sharpness:5}]");
         server.runCommand("item replace entity @e[tag=turbo_stand] weapon.offhand with "
@@ -111,7 +114,7 @@ public final class TurboScreenshots implements FabricClientGameTest {
 
         server.runCommand(String.format(Locale.ROOT,
                 "summon zombie %d.5 %d %d.5 {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Silent:1b,Rotation:[180f,0f],"
-                        + "CustomName:\"Zombie\",CustomNameVisible:1b,Fire:32000s,Tags:[\"turbo_zombie\"]}", x + 2, y, z + 4));
+                        + "CustomName:\"Zombie\",CustomNameVisible:1b,Fire:32000s,Tags:[\"turbo_zombie\"]}", x + 2, y, z + 3));
         armor(server, "@e[tag=turbo_zombie]", "iron", "redstone", "coast");
 
         server.runCommand(String.format(Locale.ROOT,
@@ -120,8 +123,8 @@ public final class TurboScreenshots implements FabricClientGameTest {
         server.runCommand(String.format(Locale.ROOT,
                 "summon item %d.8 %d %d.2 {PickupDelay:32767s,Age:-32768s,Item:{id:\"minecraft:golden_apple\",count:12}}", x, y, z + 1));
         server.runCommand(String.format(Locale.ROOT,
-                "summon experience_orb %d.5 %d.3 %d.5 {Value:17}", x, y, z + 7));
-        server.runCommand(String.format(Locale.ROOT, "setblock %d %d %d minecraft:campfire", x, y, z + 6));
+                "summon experience_orb %d.5 %d.3 %d.5 {Value:17}", x + 1, y, z + 8));
+        server.runCommand(String.format(Locale.ROOT, "setblock %d %d %d minecraft:campfire", x, y, z + 5));
     }
 
     private static void armor(TestServerContext server, String target, String material, String trim, String pattern) {
