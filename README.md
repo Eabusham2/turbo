@@ -22,9 +22,9 @@ No setting touches ticks, physics, mob AI, input, crosshair targeting or network
 
 | Minimal looks the same as vanilla | Potato in rain |
 |---|---|
-| ![](docs/images/off-vs-minimal-looks-the-same.png) | ![](docs/images/off-vs-potato-in-rain.png) |
+| ![Turbo off vs. the Minimal preset: the same picture](docs/images/off-vs-minimal-looks-the-same.png) | ![Turbo off vs. the Potato preset in rain](docs/images/off-vs-potato-in-rain.png) |
 | **Settings screen** | **FPS by preset** |
-| ![](docs/images/settings-screen.png) | ![](docs/images/fps-by-preset.png) |
+| ![The Turbo settings screen](docs/images/settings-screen.png) | ![FPS for each preset](docs/images/fps-by-preset.png) |
 
 ## Presets
 
