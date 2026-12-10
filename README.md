@@ -6,8 +6,8 @@ Client-side FPS mod for **Minecraft 1.21.11 (Fabric)**. It sits on top of Sodium
 drawing and audio work you don't need: things hidden behind walls, far-away clutter, hidden-by-fog
 objects, particle floods, inaudible sounds, overlays.
 
-Every setting changes only what is drawn or heard, never how the game plays: nothing touches ticks,
-physics, mob AI, input, crosshair targeting or network packets.
+**Rule for every setting: it may change what is drawn or heard, never how the game plays.**
+No setting touches ticks, physics, mob AI, input, crosshair targeting or network packets.
 
 ![Turbo off at 200 FPS vs. the Potato preset at 296 FPS in the same scene](docs/images/off-vs-potato.png)
 
@@ -18,7 +18,7 @@ physics, mob AI, input, crosshair targeting or network packets.
 | Optimized | 219 | 217 |
 | Potato | 296 | 315 |
 
-<sub>One scene (trees, 28 animals, armored mobs, dropped items, a campfire and constant particles), same camera, Minecraft's own FPS counter averaged over 6 seconds, MacBook Pro (M1), VSync off, no Sodium. Results vary by hardware and scene.</sub>
+<sub>One test scene (trees, 28 animals, armored mobs, dropped items, a campfire and constant particles), same camera, measured with Minecraft's own FPS counter averaged over 6 seconds on a MacBook Pro (M1) with VSync off and no Sodium. Your numbers will differ; the [Screenshots workflow](.github/workflows/screenshots.yml) runs the same test.</sub>
 
 | Minimal looks the same as vanilla | Potato in rain |
 |---|---|
@@ -34,7 +34,7 @@ Pick one in ModMenu → Turbo → Presets, then Save.
 |---|---|---|
 | **Minimal** (default) | Same as vanilla | Skips entities and block entities completely hidden behind walls, skips entities and block entities fully hidden by fog, skips sounds too far away to hear, skips the world render while minimized. |
 | **Optimized** (recommended) | About the same | Minimal, plus: hides item frames, armor stands, paintings, dropped items, XP orbs, projectiles past 32 blocks; block entities past 48; nametags past 32; one model per dropped stack; particle cap; smart leaves; half-speed water/lava/fire animation; sound cap and de-duplication; 30 FPS when unfocused; no menu blur. |
-| **Potato** | Noticeably plainer | Every setting on, smallest distances. Chests, signs, banners and other block entities stay visible and are only hidden behind walls. Also mutes all sounds and hides the scoreboard; switch those two back off if you want them. The debug line (General tab) is left as you set it. |
+| **Potato** | Noticeably plainer | Every setting on, smallest distances, except that chests, signs, banners and other block entities stay visible: they are only hidden behind walls. Also mutes all sounds and hides the scoreboard; switch those two back off if you want them. The debug line (General tab) is left as you set it. |
 
 Changing any single setting afterwards switches the preset to **Custom**.
 
@@ -74,9 +74,21 @@ Java 21. The wrapper downloads Gradle 9.8.2 and Loom 1.16.3.
 ./gradlew runServer              # local test server in run-server/
 ```
 
-Pushing a tag like `v1.0.0` makes GitHub Actions build the jar and publish it, with the
-sources jar, as a release.
+Dev-only JVM flags: `-Dturbo.mixinAudit=true` forces every mixin to apply at startup;
+`-Dturbo.openConfigOnJoin=true` opens the settings screen after joining a world.
+
+Pushing a tag like `v1.0.0` makes GitHub Actions build the jar and attach it, with the
+sources jar, to a release.
 
 ## License
 
 MIT
+
+## Search keywords (ignore)
+
+`turbo`, `minecraft`, `minecraft-java`, `minecraft-1-21-11`, `fabric`, `fabric-mod`,
+`client-side`, `sodium`, `fps`, `rendering`, `entity-culling`, `block-entity-culling`,
+`occlusion-culling`, `fog-culling`, `distance-culling`, `particle-limit`, `sound-culling`, `sound-deduplication`,
+`animation-settings`, `texture-animation`, `smart-leaves`, `nametags`, `hud-settings`, `frame-rate-limit`,
+`minimized-rendering`, `graphics-presets`, `modmenu`, `cloth-config`, `fabric-api`, `java`,
+`java-21`, `gradle`
